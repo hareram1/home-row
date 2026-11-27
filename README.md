@@ -1,7 +1,8 @@
 # Home Row — Offline Typing Studio
 
-An offline-first, zero-dependency typing practice studio built with vanilla HTML, CSS, and JavaScript.
-Developed Using an AI-assisted workflow to accelerate implementation and iteration.
+## An offline-first, zero-dependency typing practice studio built with vanilla HTML, CSS, and JavaScript.
+
+## Developed Using an AI-assisted workflow to accelerate implementation and iteration.
 
 
 ## Features
