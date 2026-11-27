@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ocean">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Row — Offline Typing Studio</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="ambient" aria-hidden="true"></div>
+<div class="app">
+  <header class="fade">
+    <div class="brand">
+      <button class="logo" id="logoBtn" type="button" title="Home Row — Reset test" aria-label="Home Row">H</button>
+      <div>
+        <h1>Home Row</h1>
+        <p>Offline typing studio</p>
+      </div>
+    </div>
+
+    <nav class="seg nav-seg" id="nav" aria-label="Main navigation"></nav>
+
+    <div class="hdr-right">
+      <span class="rank-pill" id="rankPill" title="Typist Rank">Novice</span>
+      <div class="goal-pill" id="goalPill" title="Daily practice goal" hidden>
+        <span class="goal-dot" id="goalDot"></span>
+        <span id="goalTxt"></span>
+      </div>
+      <span class="streak-chip" id="chip" hidden></span>
+      <button class="icon-btn" id="cmdBtn" type="button" title="Command Palette (Ctrl+K)" aria-label="Open command palette">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+      <button class="icon-btn" id="settingsBtn" type="button" title="Preferences & Audio" aria-label="Open preferences">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <div class="themes" id="themes" role="group" aria-label="Color theme"></div>
+    </div>
+  </header>
+
+  <!-- Practice Controls -->
+  <div class="ctrl-wrap fade" id="tctl">
+    <div class="ctrl-row">
+      <div class="seg" id="modes" role="group" aria-label="Practice mode"></div>
+    </div>
+    <div class="ctrl-row ctrl-sub">
+      <div class="seg" id="unitSeg" role="group" aria-label="Test unit"></div>
+      <div class="seg" id="times" role="group" aria-label="Test length"></div>
+      <div class="tgs-row" id="tgs"></div>
+    </div>
+  </div>
+
+  <!-- Lesson Banner (shown when practicing a guided lesson) -->
+  <div class="lesson-banner card fade" id="lessonBanner" hidden>
+    <div class="lb-info">
+      <span class="lb-badge" id="lbBadge">Lesson</span>
+      <div>
+        <strong id="lbTitle"></strong>
+        <p id="lbDesc"></p>
+      </div>
+    </div>
+    <div class="lb-actions">
+      <button class="ghost sm" id="lbExit" type="button">All lessons</button>
+    </div>
+  </div>
+
+  <!-- Custom Text Drawer -->
+  <div class="cust-box card" id="custBox" hidden>
+    <div class="cust-head">
+      <span>Custom Practice Text</span>
+      <div class="cust-tools">
+        <button class="chip-btn" id="custLoopBtn" type="button" aria-pressed="false">Loop text</button>
+        <button class="chip-btn" id="custSampleBtn" type="button">Load sample</button>
+        <button class="chip-btn" id="custClearBtn" type="button">Clear</button>
+      </div>
+    </div>
+    <textarea id="cust" rows="3" placeholder="Paste any article, lyrics, documentation, or code snippet you want to practice..."></textarea>
+    <div class="cust-foot">
+      <span class="tip" id="custCount">0 words · 0 chars</span>
+      <span class="tip">Changes apply immediately</span>
+    </div>
+  </div>
+
+  <!-- Typing Test Section -->
+  <section id="play">
+    <div class="card stage-card" id="stageCard">
+      <div class="bar-track"><div id="bar"></div></div>
+      <div class="top">
+        <div class="st"><b id="time">30</b><span id="timeLbl">seconds left</span></div>
+        <div class="st" id="wpmStat"><b id="wpm">0</b><span>net wpm</span></div>
+        <div class="st"><b id="acc">100%</b><span>accuracy</span></div>
+        <div class="st st-streak" id="streakStat"><b id="streakLive">0</b><span>streak</span></div>
+        <div class="st"><b id="bst">–</b><span>your best</span></div>
+        <div class="top-right">
+          <span class="flow-toast" id="flowToast" hidden></span>
+          <span class="caps-pill" id="capsPill" hidden>CAPS LOCK ON</span>
+          <button class="mini-btn accent-btn" id="finishZenBtn" type="button" title="Finish Zen session (Ctrl+Enter)" hidden>Finish</button>
+          <button class="mini-btn fade" id="pauseBtn" type="button" title="Pause test (Esc)" hidden>Pause</button>
+          <button class="mini-btn fade" id="restartBtn" type="button" title="Restart test (Tab)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            Restart
+          </button>
+        </div>
+      </div>
+
+      <div id="win" tabindex="0" role="textbox" aria-label="Typing area. Start typing to begin.">
+        <input id="mobileInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-hidden="true" tabindex="-1">
+        <div id="words"></div>
+        <div class="pause-ov" id="pauseOv" hidden>
+          <div>
+            <h3>Paused</h3>
+            <p class="tip">Press any key or click Resume to continue</p>
+            <div class="btns" style="justify-content:center;margin-top:1rem">
+              <button class="go" id="resumeBtn" type="button">Resume</button>
+              <button class="ghost" id="pauseRestartBtn" type="button">Restart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint-bar">
+      <p id="hint"></p>
+      <div class="kbd-hints fade">
+        <span><kbd>Tab</kbd> restart</span>
+        <span><kbd>Esc</kbd> pause</span>
+        <span><kbd>Ctrl+K</kbd> command</span>
+      </div>
+    </div>
+
+    <div id="kbWrap">
+      <div id="kb" aria-hidden="true"></div>
+      <div class="finger-legend fade" id="fingerLegend" aria-hidden="true">
+        <span><i style="--h:340"></i>Pinky</span>
+        <span><i style="--h:20"></i>Ring</span>
+        <span><i style="--h:45"></i>Middle</span>
+        <span><i style="--h:140"></i>Left Index</span>
+        <span><i style="--h:190"></i>Right Index</span>
+        <span><i style="--h:0"></i>Thumb</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result Section -->
+  <section id="result" class="card res" hidden>
+    <div class="res-head">
+      <div>
+        <p id="rate" class="tier-pill"></p>
+        <h2 class="hero-wpm"><span id="rWpm">0</span><small>net wpm</small></h2>
+      </div>
+      <div class="res-badges" id="resBadges"></div>
+    </div>
+
+    <div class="chart-wrap">
+      <svg id="chart" viewBox="0 0 640 165" role="img" aria-label="Speed over time"></svg>
+      <div class="chart-tip" id="chartTip" hidden></div>
+    </div>
+
+    <dl class="metrics-grid">
+      <div><dt>Raw WPM</dt><dd id="rRaw">0</dd></div>
+      <div><dt>Accuracy</dt><dd id="rAcc">100%</dd></div>
+      <div><dt>Consistency</dt><dd id="rCons">–</dd></div>
+      <div><dt>Mistakes</dt><dd id="rErr">0</dd></div>
+      <div><dt>Characters</dt><dd id="rChars">0</dd></div>
+      <div><dt>Best streak</dt><dd id="rStreak">0</dd></div>
+    </dl>
+
+    <p id="best" class="best-line"></p>
+    <div id="weak"></div>
+    <div class="hist-wrap">
+      <span class="tip">Recent runs</span>
+      <div id="hist" title="Your last runs"></div>
+    </div>
+
+    <div class="btns">
+      <button class="go" id="again" type="button">Try again</button>
+      <button class="ghost" id="drill" type="button" hidden>Drill weak keys</button>
+      <button class="ghost" id="drillWordsBtn" type="button" hidden>Practice missed words</button>
+      <button class="ghost" id="nextLessonBtn" type="button" hidden>Next lesson</button>
+      <button class="ghost" id="copyResBtn" type="button">Copy summary</button>
+      <span class="tip">Press Enter to restart</span>
+    </div>
+  </section>
+
+  <!-- Guided Lessons Section -->
+  <section id="lessons" hidden>
+    <div class="section-intro">
+      <div>
+        <h2>Touch-Typing Curriculum</h2>
+        <p class="tip">Build muscle memory step by step, starting from the home row outward. Earn up to 3 stars per lesson.</p>
+      </div>
+      <div class="lesson-prog-pill" id="lessonProgPill">0 / 8 mastered</div>
+    </div>
+    <div class="lessons-grid" id="lessonsGrid"></div>
+  </section>
+
+  <!-- Mini Games Menu -->
+  <section id="menu" hidden>
+    <div class="section-intro">
+      <div>
+        <h2>Typing Arcade</h2>
+        <p class="tip">Sharpen reflexes, word recognition, and raw speed. Press Esc anytime to return.</p>
+      </div>
+    </div>
+    <div class="gm" id="gm"></div>
+  </section>
+
+  <!-- Active Mini Game -->
+  <section id="game" class="card" hidden>
+    <div class="top">
+      <div class="st"><b id="gS">0</b><span>score</span></div>
+      <div class="st"><b id="gL">–</b><span id="gLl">&nbsp;</span></div>
+      <div class="st"><b id="gB">0</b><span>your best</span></div>
+      <div class="st"><b id="gT" class="g-title">Game</b><span>playing</span></div>
+    </div>
+    <div id="arena"></div>
+    <div class="btns game-foot">
+      <button class="go" id="gAgain" type="button">Play again</button>
+      <button class="ghost" id="gBack" type="button">All games</button>
+      <span class="tip">Esc leaves the game</span>
+    </div>
+  </section>
+
+  <!-- Stats & Analytics Section -->
+  <section id="stats" class="card res" hidden></section>
+</div>
+
+<!-- Preferences Modal -->
+<div class="modal-backdrop" id="settingsModal" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <h2 id="settingsTitle">Studio Preferences</h2>
+      <button class="icon-btn" id="closeSettings" type="button" aria-label="Close preferences">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="pref-group">
+        <label>Sound Profile</label>
+        <div class="seg" id="soundSeg"></div>
+      </div>
+      <div class="pref-group">
+        <label>Caret Style</label>
+        <div class="seg" id="caretSeg"></div>
+      </div>
+      <div class="pref-group">
+        <label>Text Size</label>
+        <div class="seg" id="sizeSeg"></div>
+      </div>
+      <div class="pref-group">
+        <label>Typing Font</label>
+        <div class="seg" id="fontSeg"></div>
+      </div>
+      <div class="pref-group">
+        <label>Daily Goal (runs / day)</label>
+        <div class="seg" id="goalSeg"></div>
+      </div>
+      <div class="pref-toggles">
+        <button class="tg" id="prefFade" type="button">Dim interface while typing</button>
+        <button class="tg" id="prefLiveWpm" type="button">Show live WPM while typing</button>
+        <button class="tg" id="prefGhost" type="button">Race personal-best ghost caret</button>
+        <button class="tg" id="prefWordHi" type="button">Highlight active word</button>
+        <button class="tg" id="prefPitch" type="button">Musical pitch rise on streaks</button>
+        <button class="tg" id="prefLegend" type="button">Show finger color legend</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Command Palette Modal -->
+<div class="modal-backdrop" id="cmdModal" hidden>
+  <div class="modal cmd-modal card" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmd-search-wrap">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input id="cmdInput" type="text" placeholder="Jump to mode, theme, lesson, game, or setting..." autocomplete="off">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="cmd-list" id="cmdList" role="listbox"></div>
+  </div>
+</div>
+</body>
+</html>
