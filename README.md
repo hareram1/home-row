@@ -1,6 +1,8 @@
 # Home Row — Offline Typing Studio
 
 An offline-first, zero-dependency typing practice studio built with vanilla HTML, CSS, and JavaScript.
+Developed Using an AI-assisted workflow to accelerate implementation and iteration.
+
 
 ## Features
 - **Practice Modes:** Common words, Long words, Quotes, Code, Numbers, Weak Keys drill, Daily Challenge, Custom text, and Zen freewrite.
