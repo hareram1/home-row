@@ -1373,6 +1373,144 @@ dd { margin: .15rem 0 0; font: 700 1.45rem Georgia, serif; }
   text-transform: uppercase;
 }
 
+/* Boss Battle */
+.boss-wrap { padding: 1.2rem 1.4rem; display: flex; flex-direction: column; gap: .75rem; height: 100%; }
+.boss-hud { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.boss-bar-bg { flex: 1; height: 14px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.boss-bar-fill { height: 100%; background: var(--bad); transition: width .15s ease; }
+.boss-atk-fill { height: 6px; border-radius: 999px; background: var(--warn); transition: width .08s linear; }
+.boss-word { font: 700 2.6rem/1.2 ui-monospace, Consolas, monospace; text-align: center; padding-top: .7rem; }
+.boss-word.shield { color: var(--acc); }
+
+/* 3-Lane Siege */
+.siege-lanes { position: relative; height: 100%; display: grid; grid-template-rows: repeat(3, 1fr); }
+.siege-lane { position: relative; border-bottom: 1px dashed var(--line); }
+.siege-lane:last-child { border-bottom: 0; }
+.siege-wall { position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: color-mix(in srgb, var(--acc) 22%, transparent); border-right: 2px solid var(--acc); z-index: 2; }
+.fw.pwr { border-color: var(--warn); color: var(--warn); font-weight: 700; }
+
+/* Target Sniper */
+.sniper-tg {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  background: var(--card);
+  border: 2px solid var(--acc);
+  font: 700 1.05rem ui-monospace, Consolas, monospace;
+  white-space: nowrap;
+  box-shadow: 0 0 0 6px var(--acc-soft);
+}
+.sniper-tg b { color: var(--acc); }
+
+/* Home-Row Hero (8-lane piano tiles) */
+.hero-board { position: relative; height: 100%; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; padding: 0 10px; }
+.hero-col { position: relative; background: color-mix(in srgb, var(--card) 55%, transparent); border-inline: 1px solid var(--line); }
+.hero-key-cap {
+  position: absolute;
+  bottom: 10px;
+  left: 6px;
+  right: 6px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 2px solid var(--acc);
+  display: grid;
+  place-items: center;
+  font: 700 1rem ui-monospace, Consolas, monospace;
+  color: var(--ink);
+  z-index: 2;
+}
+.hero-key-cap.hit { background: var(--acc); color: var(--onacc); }
+.hero-tile {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--acc);
+  color: var(--onacc);
+  display: grid;
+  place-items: center;
+  font: 700 .9rem ui-monospace, Consolas, monospace;
+}
+
+/* Bug Hunter & Word Ladder & Category Sprint */
+.bug-snip {
+  margin: 1.8rem auto .6rem;
+  width: min(36rem, 90%);
+  padding: .9rem 1.1rem;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font: 1.15rem/1.5 ui-monospace, Consolas, monospace;
+  text-align: center;
+}
+.bug-bad {
+  color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 18%, transparent);
+  padding: .1rem .35rem;
+  border-radius: 5px;
+  text-decoration: underline wavy var(--bad);
+}
+.ladder-steps {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding-top: 1.8rem;
+  font: 700 1.35rem ui-monospace, Consolas, monospace;
+}
+.ladder-steps span {
+  padding: .25rem .6rem;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.ladder-steps span.cur { border-color: var(--acc); color: var(--acc); }
+.ladder-steps span.goal { border-style: dashed; color: var(--mute); }
+.cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem;
+  margin: .6rem auto 0;
+  max-width: 90%;
+}
+.cat-chips span {
+  font-size: .78rem;
+  padding: .18rem .5rem;
+  border-radius: 999px;
+  background: var(--acc-soft);
+  color: var(--acc);
+  font-weight: 600;
+}
+
+/* Tug of War */
+.tug-bar {
+  position: relative;
+  width: min(32rem, 88%);
+  height: 18px;
+  margin: 1.5rem auto .5rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 28%, var(--line)), var(--line) 50%, color-mix(in srgb, var(--bad) 28%, var(--line)));
+  border: 1px solid var(--line);
+}
+.tug-knot {
+  position: absolute;
+  top: -4px;
+  width: 14px;
+  height: 24px;
+  margin-left: -7px;
+  border-radius: 6px;
+  background: var(--ink);
+  border: 2px solid var(--card);
+  transition: left .15s ease;
+}
+
 /* Stats Trend & Mode Bests */
 .pb-grid {
   display: grid;

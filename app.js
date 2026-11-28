@@ -2049,7 +2049,17 @@
     astro: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15 8l6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z"/></svg>`,
     rhythm: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
     blitz: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
-    chain: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`
+    chain: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+    boss: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    siege: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`,
+    sniper: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/></svg>`,
+    hero: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="8" y1="4" x2="8" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="16" y1="4" x2="16" y2="20"/></svg>`,
+    duel: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    blank: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>`,
+    bug: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+    ladder: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="16" y2="21"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="14" x2="16" y2="14"/></svg>`,
+    cats: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
+    tug: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="12" x2="22" y2="12"/><polyline points="6 8 2 12 6 16"/><polyline points="18 8 22 12 18 16"/></svg>`
   };
 
   const GAMES = [
@@ -2112,13 +2122,73 @@
       tag: "Speed",
       name: "Word Chain",
       d: "Every next word starts with the previous word's final letter! Ride the chain for 45 seconds."
+    },
+    {
+      id: "boss",
+      tag: "Action",
+      name: "Boss Battle",
+      d: "Defeat RPG typing bosses by striking attack words and typing Shield words to block strikes."
+    },
+    {
+      id: "siege",
+      tag: "Defense",
+      name: "3-Lane Siege",
+      d: "Hold 3 horizontal lanes against marching words; type golden Freeze or Blast power-ups!"
+    },
+    {
+      id: "sniper",
+      tag: "Reflex",
+      name: "Target Sniper",
+      d: "Lock onto shrinking bullseye word targets and clear them fast for big precision bonuses."
+    },
+    {
+      id: "hero",
+      tag: "Rhythm",
+      name: "Home-Row Hero",
+      d: "8-column tile waterfall aligned to your home-row fingers. Strike tiles inside the key row!"
+    },
+    {
+      id: "duel",
+      tag: "Speed",
+      name: "Ghost Duel",
+      d: "Race side-by-side against an exact recorded replay of your own fastest duel run."
+    },
+    {
+      id: "blank",
+      tag: "Puzzle",
+      name: "Fill-the-Blank",
+      d: "Words appear with missing underscores. Complete the full word from context in 45 seconds."
+    },
+    {
+      id: "bug",
+      tag: "Brain",
+      name: "Bug Hunter",
+      d: "Spot the typo in each code snippet and type the corrected keyword to patch the bug!"
+    },
+    {
+      id: "ladder",
+      tag: "Puzzle",
+      name: "Word Ladder",
+      d: "Morph one 4-letter word into the target word one letter at a time across each rung."
+    },
+    {
+      id: "cats",
+      tag: "Brain",
+      name: "Category Sprint",
+      d: "A category flashes — type as many matching words as you can without repeating! 45 seconds."
+    },
+    {
+      id: "tug",
+      tag: "Party",
+      name: "Tug of War",
+      d: "2-Player hot-seat duel! Take alternating 8-second turns pulling the rope to your side."
     }
   ];
 
   let activeGameTag = "All";
   function menu() {
     const fEl = $("#gameFilters");
-    const tags = ["All", "Speed", "Reflex", "Memory", "Survival", "Defense", "Rhythm", "Brain", "Puzzle", "Arcade"];
+    const tags = ["All", ...new Set(GAMES.map((g) => g.tag))];
     fEl.innerHTML = "";
     tags.forEach((tag) => {
       const b = document.createElement("button");
@@ -2903,6 +2973,639 @@
 
     render();
     clock(45, () => `${links} chained word${links === 1 ? "" : "s"}.`);
+  };
+
+  /* 11. Boss Battle */
+  GAMES[10].init = () => {
+    const ar = $("#arena");
+    const BOSSES = [
+      { name: "Goblin Typist", hp: 100 },
+      { name: "Syntax Serpent", hp: 140 },
+      { name: "Iron Keyboard", hp: 180 },
+      { name: "Quantum Core", hp: 230 }
+    ];
+    let stage = 0, hp = 100, maxHp = 100, lives = 3, atk = 0, streakB = 0;
+    let word = "", pos = 0, isShield = false, last = performance.now();
+
+    const nextWord = () => {
+      isShield = atk > 65 && Math.random() < 0.6;
+      const pool = isShield ? ["block", "guard", "parry", "shield", "dodge"] : WORDS.easy.filter((w) => w.length >= 4).concat(WORDS.hard.slice(0, 12));
+      word = pool[(Math.random() * pool.length) | 0];
+      pos = 0;
+    };
+
+    const render = () => {
+      const b = BOSSES[Math.min(stage, BOSSES.length - 1)];
+      ar.innerHTML = `
+        <div class="boss-wrap">
+          <div class="boss-hud">
+            <strong>${esc(b.name)} (Lv.${stage + 1})</strong>
+            <span>${hp} / ${maxHp} HP</span>
+          </div>
+          <div class="boss-bar-bg"><div class="boss-bar-fill" style="width:${Math.max(0, (hp / maxHp) * 100)}%"></div></div>
+          <div class="boss-hud" style="font-size:.8rem;color:var(--mute)">
+            <span>Boss Attack Charge</span>
+            <span>Your HP: ${"♥".repeat(lives)}</span>
+          </div>
+          <div class="boss-bar-bg" style="height:6px"><div class="boss-atk-fill" id="bAtk" style="width:${Math.min(100, atk)}%"></div></div>
+          <div class="boss-word${isShield ? " shield" : ""}">
+            <span style="color:var(--acc)">${esc(word.slice(0, pos))}</span>${esc(word.slice(pos))}
+          </div>
+          <p class="cen tip">${isShield ? "SHIELD WORD — complete to reset boss attack!" : `Combo ×${streakB} · Type to deal damage`}</p>
+        </div>`;
+    };
+
+    const loop = (t) => {
+      const dt = Math.min(0.1, (t - last) / 1000);
+      last = t;
+      atk += dt * (11 + stage * 2.2);
+      const ab = $("#bAtk");
+      if (ab) ab.style.width = Math.min(100, atk) + "%";
+      if (atk >= 100) {
+        atk = 0;
+        lives--;
+        streakB = 0;
+        beep(false);
+        ar.classList.add("shk");
+        setTimeout(() => ar.classList.remove("shk"), 160);
+        hud("♥".repeat(lives) || "0", `boss Lv.${stage + 1}`);
+        if (lives <= 0) return end(`Fallen against ${BOSSES[Math.min(stage, BOSSES.length - 1)].name} (Lv.${stage + 1}).`);
+        render();
+      }
+      raf = requestAnimationFrame(loop);
+    };
+
+    G.key = (e) => {
+      const c = e.key.toLowerCase();
+      if (c.length !== 1) return;
+      if (c !== word[pos]) { streakB = 0; beep(false); render(); return; }
+      beep(true);
+      pos++;
+      if (pos === word.length) {
+        streakB++;
+        if (isShield) {
+          atk = 0;
+          gs.score += 35;
+        } else {
+          const dmg = word.length * 6 + Math.min(20, streakB * 2);
+          hp -= dmg;
+          gs.score += dmg * 2;
+        }
+        if (hp <= 0) {
+          stage++;
+          const nb = BOSSES[Math.min(stage, BOSSES.length - 1)];
+          maxHp = nb.hp + Math.max(0, stage - BOSSES.length + 1) * 40;
+          hp = maxHp;
+          atk = 0;
+          gs.score += 100;
+        }
+        hud("♥".repeat(lives), `boss Lv.${stage + 1}`);
+        nextWord();
+      }
+      render();
+    };
+
+    nextWord();
+    hud("♥".repeat(lives), "boss Lv.1");
+    render();
+    raf = requestAnimationFrame(loop);
+  };
+
+  /* 12. 3-Lane Siege */
+  GAMES[11].init = () => {
+    const ar = $("#arena");
+    ar.innerHTML = `<div class="siege-lanes" id="sLanes"><div class="siege-wall"></div><div class="siege-lane"></div><div class="siege-lane"></div><div class="siege-lane"></div></div>`;
+    const lanes = [...ar.querySelectorAll(".siege-lane")];
+    const W = ar.clientWidth || 700;
+    const pool = WORDS.easy.filter((w) => w.length >= 3 && w.length <= 6);
+    let mobs = [], tg = null, hp = 4, kills = 0, sp = 0.2, freezeUntil = 0, last = performance.now();
+    const upd = () => hud("♥".repeat(hp) || "0", `wall · ${kills} cleared`);
+    upd();
+
+    const loop = (t) => {
+      const dt = Math.min(0.1, (t - last) / 1000);
+      last = t;
+      const frozen = t < freezeUntil;
+      sp -= dt;
+      if (sp <= 0) {
+        sp = Math.max(0.75, 2.0 - kills * 0.03);
+        const pwr = Math.random() < 0.14 ? (Math.random() < 0.5 ? "freeze" : "blast") : "";
+        const w = pwr || pool[(Math.random() * pool.length) | 0];
+        const ln = (Math.random() * 3) | 0;
+        const el = document.createElement("div");
+        el.className = "fw" + (pwr ? " pwr" : "");
+        el.textContent = w;
+        lanes[ln].append(el);
+        mobs.push({ w, i: 0, el, x: W - 10, y: 26 + Math.random() * 30, pwr });
+      }
+      for (const m of mobs.slice()) {
+        if (!frozen) m.x -= dt * (42 + kills * 1.1);
+        m.el.style.transform = `translate(${m.x}px, ${m.y}px)`;
+        if (m.x <= 24) {
+          m.el.remove();
+          mobs.splice(mobs.indexOf(m), 1);
+          if (tg === m) tg = null;
+          hp--;
+          beep(false);
+          upd();
+          if (hp <= 0) return end(`Wall breached after ${kills} enemies cleared.`);
+        }
+      }
+      raf = requestAnimationFrame(loop);
+    };
+
+    G.key = (e) => {
+      const c = e.key.toLowerCase();
+      if (c.length !== 1) return;
+      if (!tg) {
+        tg = mobs.filter((m) => m.w[0] === c).sort((a, b) => a.x - b.x)[0];
+        if (!tg) { beep(false); return; }
+        tg.el.classList.add("t");
+      }
+      if (c !== tg.w[tg.i]) { beep(false); return; }
+      beep(true);
+      tg.i++;
+      tg.el.innerHTML = `<b>${esc(tg.w.slice(0, tg.i))}</b>${esc(tg.w.slice(tg.i))}`;
+      if (tg.i === tg.w.length) {
+        kills++;
+        gs.score += tg.w.length * 12;
+        const pwr = tg.pwr;
+        tg.el.remove();
+        mobs.splice(mobs.indexOf(tg), 1);
+        tg = null;
+        if (pwr === "freeze") freezeUntil = performance.now() + 2600;
+        if (pwr === "blast") {
+          const victims = mobs.slice().sort((a, b) => a.x - b.x).slice(0, 3);
+          victims.forEach((v) => { v.el.remove(); mobs.splice(mobs.indexOf(v), 1); kills++; gs.score += 20; });
+        }
+        upd();
+      }
+    };
+    raf = requestAnimationFrame(loop);
+  };
+
+  /* 13. Target Sniper */
+  GAMES[12].init = () => {
+    const ar = $("#arena");
+    const H = ar.clientHeight || 340, W = ar.clientWidth || 700;
+    const pool = WORDS.easy.filter((w) => w.length >= 3 && w.length <= 5);
+    let targets = [], tg = null, hits = 0, misses = 0, sp = 0.2, last = performance.now();
+
+    const loop = (t) => {
+      const dt = Math.min(0.1, (t - last) / 1000);
+      last = t;
+      sp -= dt;
+      if (sp <= 0 && targets.length < 4) {
+        sp = Math.max(0.65, 1.45 - hits * 0.02);
+        const w = pool[(Math.random() * pool.length) | 0];
+        const el = document.createElement("div");
+        el.className = "sniper-tg";
+        el.textContent = w;
+        ar.append(el);
+        const x = 24 + Math.random() * Math.max(60, W - 150);
+        const y = 24 + Math.random() * Math.max(60, H - 80);
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        targets.push({ w, i: 0, el, life: 4.0, max: 4.0 });
+      }
+      for (const o of targets.slice()) {
+        o.life -= dt;
+        const sc = Math.max(0.55, 0.55 + (o.life / o.max) * 0.55);
+        o.el.style.transform = `scale(${sc})`;
+        o.el.style.opacity = String(Math.max(0.25, o.life / o.max));
+        if (o.life <= 0) {
+          o.el.remove();
+          targets.splice(targets.indexOf(o), 1);
+          if (tg === o) tg = null;
+          misses++;
+        }
+      }
+      raf = requestAnimationFrame(loop);
+    };
+
+    G.key = (e) => {
+      const c = e.key.toLowerCase();
+      if (c.length !== 1) return;
+      if (!tg) {
+        tg = targets.filter((o) => o.w[0] === c).sort((a, b) => a.life - b.life)[0];
+        if (!tg) { beep(false); return; }
+        tg.el.classList.add("t");
+      }
+      if (c !== tg.w[tg.i]) { beep(false); return; }
+      beep(true);
+      tg.i++;
+      tg.el.innerHTML = `<b>${esc(tg.w.slice(0, tg.i))}</b>${esc(tg.w.slice(tg.i))}`;
+      if (tg.i === tg.w.length) {
+        hits++;
+        gs.score += Math.round(tg.w.length * 10 * (1 + tg.life / tg.max));
+        tg.el.remove();
+        targets.splice(targets.indexOf(tg), 1);
+        tg = null;
+        hud();
+      }
+    };
+
+    raf = requestAnimationFrame(loop);
+    clock(35, () => `${hits} bullseyes (${misses} escaped).`);
+  };
+
+  /* 14. Home-Row Hero */
+  GAMES[13].init = () => {
+    const ar = $("#arena");
+    const row = currentRows()[2][0];
+    const keys8 = [row[0], row[1], row[2], row[3], row[6], row[7], row[8], row[9]];
+    ar.innerHTML = `<div class="hero-board">${keys8.map((k, i) => `<div class="hero-col" data-hc="${i}"><div class="hero-key-cap" id="hk${i}">${esc(k)}</div></div>`).join("")}</div>`;
+    const cols = [...ar.querySelectorAll(".hero-col")];
+    const H = ar.clientHeight || 340;
+    let tiles = [], sp = 0.25, combo = 0, hits = 0, last = performance.now();
+
+    const loop = (t) => {
+      const dt = Math.min(0.1, (t - last) / 1000);
+      last = t;
+      sp -= dt;
+      if (sp <= 0) {
+        sp = Math.max(0.36, 0.78 - Math.min(0.32, combo * 0.008));
+        const col = (Math.random() * 8) | 0;
+        const el = document.createElement("div");
+        el.className = "hero-tile";
+        el.textContent = keys8[col];
+        cols[col].append(el);
+        tiles.push({ col, ch: keys8[col], y: -28, el });
+      }
+      for (const tile of tiles.slice()) {
+        tile.y += dt * (155 + Math.min(90, combo * 2));
+        tile.el.style.transform = `translateY(${tile.y}px)`;
+        if (tile.y > H - 14) {
+          tile.el.remove();
+          tiles.splice(tiles.indexOf(tile), 1);
+          combo = 0;
+        }
+      }
+      raf = requestAnimationFrame(loop);
+    };
+
+    G.key = (e) => {
+      const c = e.key.toLowerCase();
+      const colIdx = keys8.indexOf(c);
+      if (colIdx < 0) return;
+      const cap = $("#hk" + colIdx);
+      if (cap) { cap.classList.add("hit"); setTimeout(() => cap.classList.remove("hit"), 110); }
+      const cand = tiles.filter((t) => t.col === colIdx && t.y >= H - 95 && t.y <= H - 18).sort((a, b) => b.y - a.y)[0];
+      if (!cand) { combo = 0; beep(false); return; }
+      cand.el.remove();
+      tiles.splice(tiles.indexOf(cand), 1);
+      combo++;
+      hits++;
+      gs.score += 20 + Math.min(30, combo * 2);
+      beep(true);
+      hud();
+    };
+
+    raf = requestAnimationFrame(loop);
+    clock(35, () => `${hits} notes nailed.`);
+  };
+
+  /* 15. Ghost Duel */
+  GAMES[14].init = () => {
+    const ar = $("#arena");
+    const T = QUOTES[0] + " " + QUOTES[1];
+    const savedGhost = ls("hr-duel-ghost", null);
+    const ghostEvents = savedGhost && savedGhost.text === T ? savedGhost.events : null;
+    let i = 0, t0 = 0, ghostPos = 0, rec = [];
+
+    ar.innerHTML = `
+      <div style="padding-top:.7rem">
+        <div class="lane"><span>You</span><div><i id="dYou"></i></div></div>
+        <div class="lane"><span>${ghostEvents ? "PB Ghost" : "45w Ghost"}</span><div><i id="dGhost"></i></div></div>
+      </div>
+      <div class="rt" id="dRt"></div>
+      <p class="cen tip" id="dHint">Type to start the Ghost Duel!</p>`;
+
+    const sp = [...T].map((c) => { const s = document.createElement("span"); s.textContent = c; return s; });
+    $("#dRt").append(...sp);
+    sp[0].className = "cur";
+
+    const updateBars = () => {
+      $("#dYou").style.width = Math.min(100, (i / T.length) * 100) + "%";
+      $("#dGhost").style.width = Math.min(100, (ghostPos / T.length) * 100) + "%";
+    };
+
+    const loop = () => {
+      const el = performance.now() - t0;
+      if (ghostEvents) {
+        while (ghostPos < ghostEvents.length && ghostEvents[ghostPos] <= el) ghostPos++;
+      } else {
+        ghostPos = Math.min(T.length, Math.floor((el / 1000) * ((45 * 5) / 60)));
+      }
+      updateBars();
+      raf = requestAnimationFrame(loop);
+    };
+
+    G.key = (e) => {
+      if (e.key.length !== 1) return;
+      if (!t0) { t0 = performance.now(); $("#dHint").textContent = ""; raf = requestAnimationFrame(loop); }
+      if (e.key !== T[i]) {
+        beep(false);
+        const s = sp[i];
+        s.classList.add("bad");
+        setTimeout(() => s.classList.remove("bad"), 150);
+        return;
+      }
+      beep(true);
+      rec.push(Math.round(performance.now() - t0));
+      sp[i].className = "ok";
+      i++;
+      updateBars();
+      const elSec = (performance.now() - t0) / 1000;
+      const wpm = Math.round(i / 5 / (Math.max(elSec, 0.4) / 60));
+      hud(wpm, "wpm");
+      if (i < T.length) { sp[i].className = "cur"; return; }
+      const won = ghostPos < T.length;
+      gs.score = wpm + (won ? 50 : 0);
+      if (won || !ghostEvents) lsSet("hr-duel-ghost", { text: T, events: rec });
+      end(won ? `You beat the ghost at ${wpm} WPM!` : `Ghost finished first — you hit ${wpm} WPM.`);
+    };
+  };
+
+  /* 16. Fill-the-Blank */
+  GAMES[15].init = () => {
+    const ar = $("#arena");
+    const L = WORDS.easy.filter((w) => w.length >= 5).concat(WORDS.hard.filter((w) => w.length <= 10));
+    let w = "", masked = "", typed = "", solved = 0;
+
+    const makeMask = (word) => {
+      const arr = word.split("");
+      const hide1 = 1 + ((Math.random() * Math.max(1, word.length - 2)) | 0);
+      arr[hide1] = "_";
+      if (word.length >= 7) {
+        const hide2 = 1 + ((Math.random() * (word.length - 2)) | 0);
+        arr[hide2] = "_";
+      }
+      return arr.join(" ");
+    };
+
+    const draw = (bad) => {
+      ar.innerHTML = `
+        <div class="big" style="font-size:2.9rem;letter-spacing:.08em">${esc(masked)}</div>
+        <div class="ans${bad ? " bad" : ""}">${esc(typed) || "&nbsp;"}</div>
+        <p class="cen tip">Type the full word · Backspace edits · Enter skips · Solved: ${solved}</p>`;
+    };
+
+    const next = () => {
+      const p = w;
+      do { w = L[(Math.random() * L.length) | 0]; } while (w === p);
+      masked = makeMask(w);
+      typed = "";
+      draw(false);
+    };
+
+    G.key = (e) => {
+      if (e.key === "Enter") { next(); return; }
+      if (e.key === "Backspace") { typed = typed.slice(0, -1); draw(false); return; }
+      if (!/^[a-z]$/i.test(e.key)) return;
+      typed += e.key.toLowerCase();
+      if (typed.length === w.length) {
+        if (typed === w) { solved++; gs.score += w.length * 12; beep(true); hud(); next(); return; }
+        beep(false); typed = ""; draw(true); return;
+      }
+      draw(false);
+    };
+
+    next();
+    clock(45, () => `${solved} word${solved === 1 ? "" : "s"} completed.`);
+  };
+
+  /* 17. Bug Hunter */
+  GAMES[16].init = () => {
+    const ar = $("#arena");
+    const BUGS = [
+      ["fucntion", "function", "fucntion init() {"],
+      ["retrun", "return", "retrun total * 2;"],
+      ["documnet", "document", "documnet.querySelector('#app')"],
+      ["lengh", "length", "if (items.lengh > 0)"],
+      ["asycn", "async", "asycn function fetchUser()"],
+      ["improt", "import", "improt { ref } from 'vue';"],
+      ["undefiend", "undefined", "if (val === undefiend)"],
+      ["bolean", "boolean", "const flag: bolean = true;"],
+      ["strnig", "string", "let name: strnig = 'Ada';"],
+      ["awiat", "await", "const res = awiat load();"],
+      ["flase", "false", "let ready = flase;"],
+      ["consol", "console", "consol.log('ok');"]
+    ];
+    let cur = null, typed = "", fixed = 0;
+
+    const next = () => {
+      const p = cur;
+      do { cur = BUGS[(Math.random() * BUGS.length) | 0]; } while (cur === p);
+      typed = "";
+      draw(false);
+    };
+
+    const draw = (bad) => {
+      const [bug, , snip] = cur;
+      const htmlSnip = esc(snip).replace(esc(bug), `<span class="bug-bad">${esc(bug)}</span>`);
+      ar.innerHTML = `
+        <div class="bug-snip">${htmlSnip}</div>
+        <div class="ans${bad ? " bad" : ""}">${esc(typed) || "&nbsp;"}</div>
+        <p class="cen tip">Type the fixed keyword · Enter skips · Patched: ${fixed}</p>`;
+    };
+
+    G.key = (e) => {
+      if (e.key === "Enter") { next(); return; }
+      if (e.key === "Backspace") { typed = typed.slice(0, -1); draw(false); return; }
+      if (!/^[a-z]$/i.test(e.key)) return;
+      typed += e.key.toLowerCase();
+      const target = cur[1];
+      if (typed === target) { fixed++; gs.score += target.length * 14; beep(true); hud(); next(); return; }
+      if (typed.length >= target.length) { beep(false); typed = ""; draw(true); return; }
+      draw(false);
+    };
+
+    next();
+    clock(45, () => `${fixed} bug${fixed === 1 ? "" : "s"} patched.`);
+  };
+
+  /* 18. Word Ladder */
+  GAMES[17].init = () => {
+    const ar = $("#arena");
+    const LADDERS = [
+      ["cold", "cord", "word", "warm"],
+      ["head", "heal", "teal", "tell", "tall"],
+      ["play", "plan", "clan", "clap"],
+      ["dark", "bark", "bare", "care", "core"],
+      ["ship", "shop", "shot", "soot", "boot"],
+      ["hand", "band", "sand", "land", "lane"],
+      ["make", "cake", "care", "card", "hard"],
+      ["fire", "hire", "here", "herd", "hero"]
+    ];
+    let chain = [], step = 1, typed = "", solved = 0;
+
+    const next = () => {
+      chain = LADDERS[(Math.random() * LADDERS.length) | 0];
+      step = 1;
+      typed = "";
+      draw(false);
+    };
+
+    const draw = (bad) => {
+      const stepsHtml = chain.map((w, idxL) => {
+        if (idxL < step) return `<span>${esc(w)}</span>`;
+        if (idxL === step) return `<span class="cur">____</span>`;
+        if (idxL === chain.length - 1) return `<span class="goal">${esc(w)}</span>`;
+        return `<span class="goal">????</span>`;
+      }).join(" → ");
+      ar.innerHTML = `
+        <div class="ladder-steps">${stepsHtml}</div>
+        <div class="ans${bad ? " bad" : ""}">${esc(typed) || "&nbsp;"}</div>
+        <p class="cen tip">Change 1 letter from "${esc(chain[step - 1])}" toward "${esc(chain[chain.length - 1])}" · Enter skips</p>`;
+    };
+
+    G.key = (e) => {
+      if (e.key === "Enter") { next(); return; }
+      if (e.key === "Backspace") { typed = typed.slice(0, -1); draw(false); return; }
+      if (!/^[a-z]$/i.test(e.key)) return;
+      typed += e.key.toLowerCase();
+      const target = chain[step];
+      if (typed.length === 4) {
+        if (typed === target) {
+          beep(true);
+          gs.score += 30;
+          step++;
+          typed = "";
+          if (step >= chain.length) { solved++; gs.score += 50; hud(); next(); return; }
+          hud();
+          draw(false);
+          return;
+        }
+        beep(false);
+        typed = "";
+        draw(true);
+        return;
+      }
+      draw(false);
+    };
+
+    next();
+    clock(60, () => `${solved} ladder${solved === 1 ? "" : "s"} climbed.`);
+  };
+
+  /* 19. Category Sprint */
+  GAMES[18].init = () => {
+    const ar = $("#arena");
+    const CATS = [
+      ["Fruits", ["apple", "mango", "grape", "peach", "berry", "melon", "lemon", "plum", "pear", "kiwi", "banana", "orange"]],
+      ["Colors", ["red", "blue", "green", "gold", "pink", "black", "white", "cyan", "amber", "teal", "violet", "indigo"]],
+      ["Animals", ["tiger", "wolf", "eagle", "whale", "zebra", "otter", "fox", "bear", "shark", "panda", "koala", "lion"]],
+      ["JS Keywords", ["const", "let", "async", "await", "return", "class", "import", "export", "while", "switch", "break", "typeof"]],
+      ["Space", ["star", "moon", "mars", "comet", "orbit", "solar", "nova", "quasar", "nebula", "venus", "saturn", "galaxy"]]
+    ];
+    let cat = null, used = new Set(), typed = "", wordsOk = 0;
+
+    const nextCat = () => {
+      const p = cat;
+      do { cat = CATS[(Math.random() * CATS.length) | 0]; } while (cat === p);
+      used = new Set();
+      typed = "";
+      draw(false);
+    };
+
+    const draw = (bad) => {
+      ar.innerHTML = `
+        <div class="big" style="padding-top:1.5rem;font-size:2.6rem">${esc(cat[0])}</div>
+        <div class="ans${bad ? " bad" : ""}">${esc(typed) || "&nbsp;"}</div>
+        <div class="cat-chips">${[...used].map((u) => `<span>${esc(u)}</span>`).join("")}</div>
+        <p class="cen tip">Type matching words · Enter switches category · Found: ${wordsOk}</p>`;
+    };
+
+    G.key = (e) => {
+      if (e.key === "Enter") { nextCat(); return; }
+      if (e.key === "Backspace") { typed = typed.slice(0, -1); draw(false); return; }
+      if (!/^[a-z]$/i.test(e.key)) return;
+      typed += e.key.toLowerCase();
+      if (cat[1].includes(typed) && !used.has(typed)) {
+        used.add(typed);
+        wordsOk++;
+        gs.score += typed.length * 10 + used.size * 5;
+        beep(true);
+        hud();
+        typed = "";
+        if (used.size >= 6) nextCat();
+        else draw(false);
+        return;
+      }
+      draw(false);
+    };
+
+    nextCat();
+    clock(45, () => `${wordsOk} category words found.`);
+  };
+
+  /* 20. Tug of War (2-Player Hot-Seat) */
+  GAMES[19].init = () => {
+    const ar = $("#arena");
+    const pool = WORDS.easy.filter((w) => w.length >= 3 && w.length <= 6);
+    let rope = 0; // -100 (P2) .. +100 (P1)
+    let turn = 1, round = 1, tLeft = 8.0, w = "", pos = 0, last = performance.now();
+
+    const nextW = () => {
+      const p = w;
+      do { w = pool[(Math.random() * pool.length) | 0]; } while (w === p);
+      pos = 0;
+    };
+
+    const render = () => {
+      const pct = Math.max(4, Math.min(96, 50 - rope * 0.45));
+      ar.innerHTML = `
+        <div class="tug-bar"><div class="tug-knot" id="tugKnot" style="left:${pct}%"></div></div>
+        <p class="cen tip" id="tugInfo">Player 1 (Left) vs Player 2 (Right) · Round ${round}/4 · P${turn}'s turn (${tLeft.toFixed(1)}s)</p>
+        <div class="big" style="padding-top:1.2rem;font-size:3.2rem"><span style="color:var(--acc)">${esc(w.slice(0, pos))}</span>${esc(w.slice(pos))}</div>`;
+    };
+
+    const loop = (t) => {
+      const dt = Math.min(0.1, (t - last) / 1000);
+      last = t;
+      tLeft -= dt;
+      let switched = false;
+      if (tLeft <= 0) {
+        switched = true;
+        if (turn === 1) { turn = 2; tLeft = 8.0; nextW(); }
+        else if (round < 4) { round++; turn = 1; tLeft = 8.0; nextW(); }
+        else {
+          gs.score = Math.abs(rope) + 50;
+          return end(rope > 0 ? "Player 1 wins the Tug of War!" : rope < 0 ? "Player 2 wins the Tug of War!" : "Dead heat — tie game!");
+        }
+      }
+      hud(`P${turn}`, `${tLeft.toFixed(1)}s · rope ${rope > 0 ? "+" : ""}${rope}`);
+      if (switched) render();
+      else {
+        const info = $("#tugInfo");
+        if (info) info.textContent = `Player 1 (Left) vs Player 2 (Right) · Round ${round}/4 · P${turn}'s turn (${tLeft.toFixed(1)}s)`;
+      }
+      raf = requestAnimationFrame(loop);
+    };
+
+    G.key = (e) => {
+      const c = e.key.toLowerCase();
+      if (c.length !== 1) return;
+      if (c !== w[pos]) { beep(false); return; }
+      beep(true);
+      pos++;
+      if (pos === w.length) {
+        rope += turn === 1 ? 18 : -18;
+        gs.score += w.length * 10;
+        if (Math.abs(rope) >= 100) {
+          gs.score += 100;
+          return end(rope > 0 ? "Player 1 pulled the rope all the way!" : "Player 2 pulled the rope all the way!");
+        }
+        nextW();
+      }
+      render();
+    };
+
+    nextW();
+    hud("P1", "8.0s");
+    render();
+    raf = requestAnimationFrame(loop);
   };
 
   /* ---------- Action Button Bindings ---------- */
