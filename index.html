@@ -103,6 +103,7 @@
           <span class="caps-pill" id="capsPill" hidden>CAPS LOCK ON</span>
           <button class="mini-btn accent-btn" id="finishZenBtn" type="button" title="Finish Zen session (Ctrl+Enter)" hidden>Finish</button>
           <button class="mini-btn fade" id="pauseBtn" type="button" title="Pause test (Esc)" hidden>Pause</button>
+          <button class="mini-btn fade" id="shuffleBtn" type="button" title="Load fresh text">New text</button>
           <button class="mini-btn fade" id="restartBtn" type="button" title="Restart test (Tab)">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="23 4 23 10 17 10"></polyline>
@@ -133,6 +134,7 @@
       <p id="hint"></p>
       <div class="kbd-hints fade">
         <span><kbd>Tab</kbd> restart</span>
+        <span><kbd>Ctrl+⌫</kbd> del word</span>
         <span><kbd>Esc</kbd> pause</span>
         <span><kbd>Ctrl+K</kbd> command</span>
       </div>
@@ -188,6 +190,7 @@
       <button class="ghost" id="drillWordsBtn" type="button" hidden>Practice missed words</button>
       <button class="ghost" id="nextLessonBtn" type="button" hidden>Next lesson</button>
       <button class="ghost" id="copyResBtn" type="button">Copy summary</button>
+      <button class="ghost" id="saveCardBtn" type="button">Save card</button>
       <span class="tip">Press Enter to restart</span>
     </div>
   </section>
@@ -199,7 +202,7 @@
         <h2>Touch-Typing Curriculum</h2>
         <p class="tip">Build muscle memory step by step, starting from the home row outward. Earn up to 3 stars per lesson.</p>
       </div>
-      <div class="lesson-prog-pill" id="lessonProgPill">0 / 8 mastered</div>
+      <div class="lesson-prog-pill" id="lessonProgPill">0 / 10 mastered</div>
     </div>
     <div class="lessons-grid" id="lessonsGrid"></div>
   </section>
@@ -211,6 +214,7 @@
         <h2>Typing Arcade</h2>
         <p class="tip">Sharpen reflexes, word recognition, and raw speed. Press Esc anytime to return.</p>
       </div>
+      <div class="seg" id="gameFilters" role="group" aria-label="Filter games"></div>
     </div>
     <div class="gm" id="gm"></div>
   </section>
@@ -246,6 +250,18 @@
       <div class="pref-group">
         <label>Sound Profile</label>
         <div class="seg" id="soundSeg"></div>
+      </div>
+      <div class="pref-group">
+        <label>Sound Volume</label>
+        <div class="seg" id="volSeg"></div>
+      </div>
+      <div class="pref-group">
+        <label>Keyboard Layout</label>
+        <div class="seg" id="layoutSeg"></div>
+      </div>
+      <div class="pref-group">
+        <label>Pace Coach Target</label>
+        <div class="seg" id="paceSeg"></div>
       </div>
       <div class="pref-group">
         <label>Caret Style</label>

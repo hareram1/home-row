@@ -125,6 +125,26 @@
       chars: "abcdefghijklmnopqrstuvwxyz",
       targetWpm: 45,
       words: ["there", "other", "think", "where", "under", "never", "great", "first", "after", "world", "point", "every", "thing", "enter", "order"]
+    },
+    {
+      id: "l9",
+      num: "Lesson 9",
+      name: "Coding Syntax",
+      keys: "=> {} [] === ?? ()",
+      desc: "Practice modern JavaScript operators, brackets, and arrow syntax fluently.",
+      chars: "=>{}[]()?:",
+      targetWpm: 28,
+      words: ["() =>", "{ id }", "a === b", "x ?? 0", "arr[i]", "fn(x)", "let i=0;", "map(n)", "if(!ok)", "=> null;", "{...res}", "a !== b"]
+    },
+    {
+      id: "l10",
+      num: "Lesson 10",
+      name: "Rhythm & Endurance",
+      keys: "Full keyboard flow",
+      desc: "Maintain steady accuracy and posture across longer multi-syllable words.",
+      chars: "abcdefghijklmnopqrstuvwxyz",
+      targetWpm: 50,
+      words: ["architecture", "synchronize", "discipline", "perspective", "environment", "comfortable", "experience", "concentrate", "imagination", "development", "framework", "rhythm"]
     }
   ];
 
@@ -133,13 +153,30 @@
     "_": "-", "+": "=", "{": "[", "}": "]", ":": ";", "\"": "'", "<": ",", ">": ".", "?": "/", "~": "`"
   };
 
-  const ROWS = [
-    ["`1234567890-=".split(""), [0, 0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7, 7]],
-    ["qwertyuiop[]".split(""), [0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7, 7]],
-    ["asdfghjkl;'".split(""), [0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7]],
-    [["shift", "z", "x", "c", "v", "b", "n", "m", ",", ".", "/"], [0, 0, 1, 2, 3, 3, 4, 4, 5, 6, 7]],
-    [["space"], [8]]
-  ];
+  const LAYOUTS = {
+    qwerty: [
+      ["`1234567890-=".split(""), [0, 0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7, 7]],
+      ["qwertyuiop[]".split(""), [0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7, 7]],
+      ["asdfghjkl;'".split(""), [0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7]],
+      [["shift", "z", "x", "c", "v", "b", "n", "m", ",", ".", "/"], [0, 0, 1, 2, 3, 3, 4, 4, 5, 6, 7]],
+      [["space"], [8]]
+    ],
+    dvorak: [
+      ["`1234567890[]".split(""), [0, 0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7, 7]],
+      ["',.pyfgcrl/=".split(""), [0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7, 7]],
+      ["aoeuidhtns-".split(""), [0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7]],
+      [["shift", ";", "q", "j", "k", "x", "b", "m", "w", "v", "z"], [0, 0, 1, 2, 3, 3, 4, 4, 5, 6, 7]],
+      [["space"], [8]]
+    ],
+    colemak: [
+      ["`1234567890-=".split(""), [0, 0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7, 7]],
+      ["qwfpgjluy;[]".split(""), [0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7, 7]],
+      ["arstdhneio'".split(""), [0, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7]],
+      [["shift", "z", "x", "c", "v", "b", "k", "m", ",", ".", "/"], [0, 0, 1, 2, 3, 3, 4, 4, 5, 6, 7]],
+      [["space"], [8]]
+    ]
+  };
+  const currentRows = () => LAYOUTS[S.layout] || LAYOUTS.qwerty;
 
   const FN = [
     "left pinky", "left ring finger", "left middle finger", "left index finger",
@@ -191,6 +228,9 @@
     time: 30,
     wordsCount: 25,
     soundProfile: "soft", // "off" | "soft" | "mech" | "typewriter"
+    soundVol: 1, // 0.5 | 1 | 1.7
+    layout: "qwerty", // "qwerty" | "dvorak" | "colemak"
+    paceWpm: 0, // 0 | 40 | 60 | 80 | 100
     kb: true,
     strict: false,
     punct: false,
@@ -234,8 +274,8 @@
   const ghostCaret = document.createElement("div");
   ghostCaret.id = "ghostCaret";
   ghostCaret.hidden = true;
-  const keyEls = {};
-  const keyF = {};
+  let keyEls = {};
+  let keyF = {};
 
   // View & Game globals
   let V = "test", G = null, gs = null, raf = 0, gt = null;
@@ -325,6 +365,9 @@
       const ctx = getAC();
       if (!ctx) return;
       const t = ctx.currentTime;
+      const vol = S.soundVol || 1;
+      const pent = [1, 1.125, 1.25, 1.5, 1.667, 2];
+      const mul = S.streakPitch ? pent[Math.min(5, (streak / 6) | 0)] : 1;
       const g = ctx.createGain();
       g.connect(ctx.destination);
 
@@ -333,7 +376,7 @@
         o.type = "sawtooth";
         o.frequency.setValueAtTime(165, t);
         o.frequency.exponentialRampToValueAtTime(110, t + 0.08);
-        g.gain.setValueAtTime(0.06, t);
+        g.gain.setValueAtTime(0.06 * vol, t);
         g.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
         o.connect(g);
         o.start(t);
@@ -342,23 +385,20 @@
       }
 
       if (S.soundProfile === "soft") {
-        const pent = [1, 1.125, 1.25, 1.5, 1.667, 2];
-        const mul = S.streakPitch ? pent[Math.min(5, (streak / 6) | 0)] : 1;
         const o = ctx.createOscillator();
         o.type = "triangle";
         o.frequency.setValueAtTime((520 + Math.random() * 25) * mul, t);
-        g.gain.setValueAtTime(0.045, t);
+        g.gain.setValueAtTime(0.045 * vol, t);
         g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
         o.connect(g);
         o.start(t);
         o.stop(t + 0.06);
       } else if (S.soundProfile === "mech") {
-        // Low body thock + crisp click
         const o = ctx.createOscillator();
         o.type = "sine";
-        o.frequency.setValueAtTime(220 + Math.random() * 30, t);
+        o.frequency.setValueAtTime((210 + Math.random() * 25) * (0.9 + mul * 0.1), t);
         o.frequency.exponentialRampToValueAtTime(85, t + 0.04);
-        g.gain.setValueAtTime(0.09, t);
+        g.gain.setValueAtTime(0.09 * vol, t);
         g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
         o.connect(g);
         o.start(t);
@@ -368,7 +408,7 @@
         const g2 = ctx.createGain();
         o2.type = "triangle";
         o2.frequency.setValueAtTime(1750 + Math.random() * 200, t);
-        g2.gain.setValueAtTime(0.025, t);
+        g2.gain.setValueAtTime(0.025 * vol, t);
         g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.018);
         o2.connect(g2);
         g2.connect(ctx.destination);
@@ -377,9 +417,9 @@
       } else if (S.soundProfile === "typewriter") {
         const o = ctx.createOscillator();
         o.type = "square";
-        o.frequency.setValueAtTime(980 + Math.random() * 140, t);
+        o.frequency.setValueAtTime((920 + Math.random() * 120) * (0.9 + mul * 0.1), t);
         o.frequency.exponentialRampToValueAtTime(320, t + 0.028);
-        g.gain.setValueAtTime(0.04, t);
+        g.gain.setValueAtTime(0.04 * vol, t);
         g.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
         o.connect(g);
         o.start(t);
@@ -504,26 +544,33 @@
     });
   }
 
-  ROWS.forEach(([ks, fs]) => {
-    const d = document.createElement("div");
-    d.className = "row";
-    ks.forEach((k, i) => {
-      const e = document.createElement("div");
-      const isHome = k === "f" || k === "j";
-      e.className = "k" + (k.length > 1 ? " " + k : "") + (isHome ? " home" : "");
-      e.textContent = k === "space" ? "space" : k;
-      e.style.setProperty("--h", HUE[fs[i]]);
-      e.onclick = () => {
-        flash(k === "space" ? " " : k, true);
-        beep(true);
-      };
-      keyEls[k] = e;
-      keyF[k] = fs[i];
-      d.append(e);
+  function buildKeyboard() {
+    const kbEl = $("#kb");
+    kbEl.innerHTML = "";
+    keyEls = {};
+    keyF = {};
+    currentRows().forEach(([ks, fs], rowIdx) => {
+      const d = document.createElement("div");
+      d.className = "row";
+      ks.forEach((k, i) => {
+        const e = document.createElement("div");
+        const isHome = rowIdx === 2 && (i === 3 || i === 6);
+        e.className = "k" + (k.length > 1 ? " " + k : "") + (isHome ? " home" : "");
+        e.textContent = k === "space" ? "space" : k;
+        e.style.setProperty("--h", HUE[fs[i]]);
+        e.onclick = () => {
+          flash(k === "space" ? " " : k, true);
+          beep(true);
+        };
+        keyEls[k] = e;
+        keyF[k] = fs[i];
+        d.append(e);
+      });
+      kbEl.append(d);
     });
-    $("#kb").append(d);
-  });
-  refreshKbTooltips();
+    refreshKbTooltips();
+  }
+  buildKeyboard();
 
   /* ---------- Text Generation ---------- */
   const dress = (s) => {
@@ -729,11 +776,13 @@
   }
 
   function updateGhostCaret(el) {
-    if (!started || paused || done || isZen() || !S.showGhost || pbWpmForRun <= 0 || !spans.length) {
+    const targetWpm = S.paceWpm > 0 ? S.paceWpm : (S.showGhost ? pbWpmForRun : 0);
+    if (!started || paused || done || isZen() || targetWpm <= 0 || !spans.length) {
       ghostCaret.hidden = true;
       return;
     }
-    const charsPerSec = (pbWpmForRun * 5) / 60;
+    ghostCaret.dataset.tag = S.paceWpm > 0 ? `${S.paceWpm}w` : "PB";
+    const charsPerSec = (targetWpm * 5) / 60;
     const gIdx = Math.min(spans.length - 1, Math.floor(el * charsPerSec));
     const gSpan = spans[gIdx];
     if (!gSpan) return;
@@ -1076,6 +1125,40 @@
       }).catch(() => {});
     };
 
+    $("#saveCardBtn").onclick = () => {
+      const cs = getComputedStyle(document.documentElement);
+      const bg = cs.getPropertyValue("--bg").trim() || "#0d1323";
+      const card = cs.getPropertyValue("--card").trim() || "#151d34";
+      const ink = cs.getPropertyValue("--ink").trim() || "#e8ecf8";
+      const mute = cs.getPropertyValue("--mute").trim() || "#8d9abb";
+      const accCol = cs.getPropertyValue("--acc").trim() || "#7b9bff";
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380">
+  <rect width="760" height="380" rx="24" fill="${bg}"/>
+  <rect x="24" y="24" width="712" height="332" rx="20" fill="${card}" stroke="${accCol}" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="48" y="48" width="42" height="42" rx="12" fill="${accCol}"/>
+  <text x="69" y="76" font-family="Georgia,serif" font-size="22" font-weight="700" fill="${bg}" text-anchor="middle">H</text>
+  <text x="104" y="68" font-family="Georgia,serif" font-size="22" font-weight="700" fill="${ink}">Home Row</text>
+  <text x="104" y="88" font-family="system-ui,sans-serif" font-size="13" fill="${mute}">${esc(label)} · ${today()}</text>
+  <text x="48" y="195" font-family="Georgia,serif" font-size="86" font-weight="700" fill="${accCol}">${wpm}</text>
+  <text x="48" y="224" font-family="system-ui,sans-serif" font-size="18" fill="${mute}">NET WORDS PER MINUTE</text>
+  <text x="48" y="295" font-family="system-ui,sans-serif" font-size="15" fill="${mute}">Accuracy</text>
+  <text x="48" y="324" font-family="Georgia,serif" font-size="28" font-weight="700" fill="${ink}">${acc}%</text>
+  <text x="200" y="295" font-family="system-ui,sans-serif" font-size="15" fill="${mute}">Raw WPM</text>
+  <text x="200" y="324" font-family="Georgia,serif" font-size="28" font-weight="700" fill="${ink}">${rawWpm}</text>
+  <text x="360" y="295" font-family="system-ui,sans-serif" font-size="15" fill="${mute}">Consistency</text>
+  <text x="360" y="324" font-family="Georgia,serif" font-size="28" font-weight="700" fill="${ink}">${cons}%</text>
+  <text x="530" y="295" font-family="system-ui,sans-serif" font-size="15" fill="${mute}">Best Streak</text>
+  <text x="530" y="324" font-family="Georgia,serif" font-size="28" font-weight="700" fill="${ink}">${bestStreak}</text>
+</svg>`;
+      const blob = new Blob([svg], { type: "image/svg+xml" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `homerow-${wpm}wpm-${today()}.svg`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
     $("#play").hidden = true;
     $("#result").hidden = false;
   }
@@ -1113,6 +1196,7 @@
     $("#streakLive").textContent = "0";
     $("#pauseBtn").hidden = true;
     $("#finishZenBtn").hidden = true;
+    $("#shuffleBtn").hidden = isZen() || isDaily();
     $("#pauseBtn").textContent = "Pause";
     $("#pauseOv").hidden = true;
 
@@ -1247,7 +1331,7 @@
       return;
     }
 
-    spans[idx].className = ok ? "ok" : "bad";
+    spans[idx].className = ok ? "ok" : want === " " ? "bad sp" : "bad";
     idx++;
 
     if (want === " ") currentWordErr = false;
@@ -1283,6 +1367,12 @@
     spans[idx].className = "";
     updateProgress(elapsedSec());
     mark();
+  }
+
+  function handleCtrlBackspace() {
+    if (paused || done || idx <= 0) return;
+    while (idx > 0 && text[idx - 1] === " ") handleBackspace();
+    while (idx > 0 && text[idx - 1] !== " ") handleBackspace();
   }
 
   function updateCaps(e) {
@@ -1333,6 +1423,11 @@
         e.preventDefault();
         reset();
       }
+      return;
+    }
+    if (e.key === "Backspace" && (e.ctrlKey || e.metaKey || e.altKey)) {
+      e.preventDefault();
+      handleCtrlBackspace();
       return;
     }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1558,7 +1653,7 @@
   /* ---------- Stats & Analytics ---------- */
   function renderHeatmapHTML() {
     const ks = ls("homerow-keystats", {});
-    return `<div class="hm-kb">${ROWS.map(([keys]) =>
+    return `<div class="hm-kb">${currentRows().map(([keys]) =>
       `<div class="row">${keys.map((k) => {
         const st = ks[k];
         let cls = "";
@@ -1572,6 +1667,36 @@
         return `<div class="hm-k${k.length > 1 ? " " + k : ""} ${cls}" title="${esc(title)}">${k === "space" ? "space" : esc(k)}</div>`;
       }).join("")}</div>`
     ).join("")}</div>`;
+  }
+
+  function renderTrendHTML(allRuns) {
+    const list = allRuns.slice(-24);
+    if (list.length < 2) return `<p class="tip">Finish at least 2 tests to see your WPM progression curve.</p>`;
+    const W = 620, H = 120, p = 24;
+    const maxW = Math.max(30, ...list.map((r) => r.wpm));
+    const X = (i) => p + (i / (list.length - 1)) * (W - 2 * p);
+    const Y = (v) => H - p - (v / (maxW * 1.12)) * (H - 2 * p);
+    const pts = list.map((r, i) => `${X(i)},${Y(r.wpm)}`).join(" ");
+    const dots = list.map((r, i) => `<circle cx="${X(i)}" cy="${Y(r.wpm)}" r="3.2" fill="var(--acc)"><title>${esc(r.mode)}: ${r.wpm} WPM (${r.acc}%)</title></circle>`).join("");
+    return `<svg class="trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="WPM progression">
+      <line class="ln" x1="${p}" x2="${W - p}" y1="${Y(maxW / 2)}" y2="${Y(maxW / 2)}"/>
+      <text class="tx" x="${p - 5}" y="${Y(maxW / 2) + 4}" text-anchor="end">${Math.round(maxW / 2)}</text>
+      <text class="tx" x="${p - 5}" y="${Y(maxW) + 4}" text-anchor="end">${maxW}</text>
+      <polyline class="pl" points="${pts}"/>
+      ${dots}
+    </svg>`;
+  }
+
+  function renderModeBestsHTML(bests) {
+    const modeKeys = [
+      ["easy", "Common"], ["hard", "Long words"], ["sent", "Quotes"],
+      ["code", "Code"], ["num", "Numbers"], ["drill", "Weak keys"]
+    ];
+    return `<div class="pb-grid">${modeKeys.map(([k, label]) => {
+      const vals = Object.entries(bests).filter(([bk]) => bk.startsWith(`homerow-best-${k}-`)).map(([, v]) => v);
+      const top = vals.length ? Math.max(...vals) : 0;
+      return `<div class="pb-tile"><span>${label}</span><strong>${top ? top + " wpm" : "–"}</strong></div>`;
+    }).join("")}</div>`;
   }
 
   function renderCalendarHTML(t) {
@@ -1644,6 +1769,16 @@
       <div class="cal-wrap">
         <p class="tip" style="margin:0 0 .5rem">12-Week Practice Activity</p>
         ${renderCalendarHTML(t)}
+      </div>
+
+      <div class="trend-wrap">
+        <p class="tip" style="margin:0 0 .5rem">Speed Progression (last 24 runs)</p>
+        ${renderTrendHTML(ls("hr-runs", []))}
+      </div>
+
+      <div>
+        <p class="tip" style="margin:0 0 .35rem">Best Speed by Mode</p>
+        ${renderModeBestsHTML(b)}
       </div>
 
       <div>
@@ -1747,6 +1882,9 @@
   /* ---------- Preferences Modal ---------- */
   function openSettings() {
     seg($("#soundSeg"), [["off", "Off"], ["soft", "Soft"], ["mech", "Mechanical"], ["typewriter", "Typewriter"]], "soundProfile", () => beep(true));
+    seg($("#volSeg"), [[0.5, "Quiet"], [1, "Medium"], [1.7, "Loud"]], "soundVol", () => beep(true));
+    seg($("#layoutSeg"), [["qwerty", "QWERTY"], ["dvorak", "Dvorak"], ["colemak", "Colemak"]], "layout", () => { buildKeyboard(); mark(); });
+    seg($("#paceSeg"), [[0, "Off"], [40, "40w"], [60, "60w"], [80, "80w"], [100, "100w"]], "paceWpm", applyVisualPrefs);
     seg($("#caretSeg"), [["line", "Line"], ["block", "Block"], ["underline", "Underline"]], "caretStyle", applyVisualPrefs);
     seg($("#sizeSeg"), [["compact", "Compact"], ["normal", "Normal"], ["large", "Large"]], "textSize", applyVisualPrefs);
     seg($("#fontSeg"), [["mono", "Mono"], ["serif", "Serif"], ["sans", "Sans"]], "fontFamily", applyVisualPrefs);
@@ -1814,6 +1952,13 @@
         cat: "Theme",
         label: `Theme: ${l}`,
         fn: () => { S.theme = v; save(); themes(); }
+      })
+    );
+    [["qwerty", "QWERTY"], ["dvorak", "Dvorak"], ["colemak", "Colemak"]].forEach(([v, l]) =>
+      acts.push({
+        cat: "Layout",
+        label: `Keyboard layout: ${l}`,
+        fn: () => { S.layout = v; save(); buildKeyboard(); mark(); }
       })
     );
     LESSONS.forEach((l) =>
@@ -1903,7 +2048,8 @@
     echo: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
     astro: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15 8l6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z"/></svg>`,
     rhythm: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
-    blitz: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+    blitz: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+    chain: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`
   };
 
   const GAMES = [
@@ -1960,11 +2106,33 @@
       tag: "Brain",
       name: "Brain Blitz",
       d: "Solve rapid mental math and word opposites by typing the answer as fast as you can. 45 seconds."
+    },
+    {
+      id: "chain",
+      tag: "Speed",
+      name: "Word Chain",
+      d: "Every next word starts with the previous word's final letter! Ride the chain for 45 seconds."
     }
   ];
 
+  let activeGameTag = "All";
   function menu() {
-    $("#gm").innerHTML = GAMES.map((g) => `
+    const fEl = $("#gameFilters");
+    const tags = ["All", "Speed", "Reflex", "Memory", "Survival", "Defense", "Rhythm", "Brain", "Puzzle", "Arcade"];
+    fEl.innerHTML = "";
+    tags.forEach((tag) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = tag;
+      b.className = activeGameTag === tag ? "on" : "";
+      b.onclick = () => {
+        activeGameTag = tag;
+        menu();
+      };
+      fEl.append(b);
+    });
+    const list = activeGameTag === "All" ? GAMES : GAMES.filter((g) => g.tag === activeGameTag);
+    $("#gm").innerHTML = list.map((g) => `
       <button class="gc" data-g="${g.id}" type="button">
         <div>
           <div class="gc-head">
@@ -2684,7 +2852,65 @@
     clock(45, () => `${solved} challenge${solved === 1 ? "" : "s"} solved.`);
   };
 
+  /* 10. Word Chain */
+  GAMES[9].init = () => {
+    const ar = $("#arena");
+    const bank = WORDS.easy.concat(WORDS.hard).filter((w) => w.length >= 3);
+    const pickNext = (startChar, prevW) => {
+      const matches = bank.filter((w) => w[0] === startChar && w !== prevW);
+      const pool = matches.length ? matches : bank;
+      return pool[(Math.random() * pool.length) | 0];
+    };
+    let prev = "", cur = bank[(Math.random() * bank.length) | 0];
+    let nxt = pickNext(cur[cur.length - 1], cur);
+    let pos = 0, links = 0, combo = 0;
+
+    const render = () => {
+      const linkInfo = prev
+        ? `Linked from "${esc(prev.slice(0, -1))}<b>${esc(prev.slice(-1))}</b>"`
+        : "Type the word to start the chain!";
+      ar.innerHTML = `
+        <div class="chain-prev">${linkInfo}</div>
+        <div class="big" style="padding-top:1.1rem;font-size:3.5rem"><span style="color:var(--acc)">${esc(cur.slice(0, pos))}</span>${esc(cur.slice(pos))}</div>
+        <p class="cen tip">Up next: <strong>${esc(nxt)}</strong> · Links: ${links} · Streak: ×${combo}</p>`;
+    };
+
+    G.key = (e) => {
+      const c = e.key.toLowerCase();
+      if (c.length !== 1) return;
+      if (c !== cur[pos]) {
+        combo = 0;
+        beep(false);
+        ar.classList.add("shk");
+        setTimeout(() => ar.classList.remove("shk"), 150);
+        render();
+        return;
+      }
+      beep(true);
+      pos++;
+      if (pos === cur.length) {
+        links++;
+        combo++;
+        gs.score += cur.length * 10 + combo * 4;
+        prev = cur;
+        cur = nxt;
+        nxt = pickNext(cur[cur.length - 1], cur);
+        pos = 0;
+        hud();
+      }
+      render();
+    };
+
+    render();
+    clock(45, () => `${links} chained word${links === 1 ? "" : "s"}.`);
+  };
+
   /* ---------- Action Button Bindings ---------- */
+  $("#shuffleBtn").onclick = (e) => {
+    e.currentTarget.blur();
+    practiceWordsOverride = null;
+    reset();
+  };
   $("#finishZenBtn").onclick = (e) => {
     e.currentTarget.blur();
     if (started && !done) finish();
