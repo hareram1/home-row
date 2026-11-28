@@ -4,6 +4,9 @@
 
 ## Developed Using an AI-assisted workflow to accelerate implementation and iteration.
 
+Most typing websites put their best practice games behind a paid subscription. I created this free, open-source platform with 15+ typing games so anyone can level up their typing skills without hitting a paywall.
+
+
 
 ## Features
 - **Practice Modes:** Common words, Long words, Quotes, Code, Numbers, Weak Keys drill, Daily Challenge, Custom text, and Zen freewrite.
