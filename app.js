@@ -1454,22 +1454,36 @@
     }
   });
 
-  // Touch / Mobile Virtual Keyboard fallback
+  // Touch / Mobile Virtual Keyboard fallback (works in both Practice and Games)
   $("#win").addEventListener("click", () => {
     $("#mobileInput").focus({ preventScroll: true });
     if (paused) setPaused(false);
   });
+  $("#arena").addEventListener("click", () => {
+    if (V === "game") $("#mobileInput").focus({ preventScroll: true });
+  });
   $("#mobileInput").addEventListener("beforeinput", (e) => {
-    if (e.inputType === "deleteContentBackward" && V === "test") {
-      e.preventDefault();
-      handleBackspace();
+    if (e.inputType === "deleteContentBackward") {
+      if (V === "test") {
+        e.preventDefault();
+        handleBackspace();
+      } else if (V === "game" && G && !gs.over) {
+        e.preventDefault();
+        G.key({ key: "Backspace", preventDefault() {} });
+      }
     }
   });
   $("#mobileInput").addEventListener("input", (e) => {
     const val = e.target.value;
     e.target.value = "";
-    if (!val || V !== "test") return;
-    for (const ch of val) handleCharInput(ch);
+    if (!val) return;
+    if (V === "test") {
+      for (const ch of val) handleCharInput(ch);
+    } else if (V === "game" && G) {
+      for (const ch of val) {
+        gameKey({ key: ch === "\n" ? "Enter" : ch, preventDefault() {} });
+      }
+    }
   });
 
   /* ---------- Custom Text Tools ---------- */
@@ -2058,8 +2072,7 @@
     blank: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>`,
     bug: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
     ladder: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="16" y2="21"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="14" x2="16" y2="14"/></svg>`,
-    cats: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
-    tug: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="12" x2="22" y2="12"/><polyline points="6 8 2 12 6 16"/><polyline points="18 8 22 12 18 16"/></svg>`
+    cats: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`
   };
 
   const GAMES = [
@@ -2176,12 +2189,6 @@
       tag: "Brain",
       name: "Category Sprint",
       d: "A category flashes — type as many matching words as you can without repeating! 45 seconds."
-    },
-    {
-      id: "tug",
-      tag: "Party",
-      name: "Tug of War",
-      d: "2-Player hot-seat duel! Take alternating 8-second turns pulling the rope to your side."
     }
   ];
 
@@ -2242,6 +2249,26 @@
     G = null;
   }
 
+  const setGameTip = (html) => {
+    const el = $("#gTip");
+    if (el) el.innerHTML = html;
+  };
+  const keyHintText = (ch) => {
+    if (!ch) return "Keep typing!";
+    const base = ch === " " ? "space" : SH[ch] || ch.toLowerCase();
+    const finger = FN[keyF[base]] || "any finger";
+    return `Hint: press <b>${esc(ch === " " ? "Space" : ch)}</b> (${finger})`;
+  };
+  function triggerGameHint() {
+    if (!G || gs.over) return;
+    if (G.hint) G.hint();
+  }
+  $("#gHintBtn").onclick = (e) => {
+    e.currentTarget.blur();
+    triggerGameHint();
+    $("#arena").focus({ preventScroll: true });
+  };
+
   function play(id) {
     stopG();
     G = GAMES.find((g) => g.id === id);
@@ -2257,10 +2284,14 @@
     $("#gT").textContent = G.name;
     $("#gB").textContent = GB(id);
     hud("–", " ");
+    setGameTip(esc(G.d) + ' · Click <b>Hint (?)</b> anytime.');
+    G.hint = null;
+    G.cleanup = null;
     const ar = $("#arena");
     ar.className = "";
     ar.innerHTML = "";
     G.init();
+    ar.focus({ preventScroll: true });
     nav();
   }
 
@@ -2300,6 +2331,11 @@
         e.preventDefault();
         play(G.id);
       }
+      return;
+    }
+    if (e.key === "?") {
+      e.preventDefault();
+      triggerGameHint();
       return;
     }
     if (e.key.length === 1 || e.key === "Backspace" || e.key === "Enter") {
@@ -2393,6 +2429,10 @@
         lh();
       }
     };
+    G.hint = () => {
+      const target = tg || ws.slice().sort((a, b) => b.y - a.y)[0];
+      setGameTip(target ? `${keyHintText(target.w[target.i])} for "<b>${esc(target.w)}</b>"` : "Wait for the next falling word!");
+    };
     raf = requestAnimationFrame(loop);
   };
 
@@ -2437,6 +2477,7 @@
       }
     };
     nx();
+    G.hint = () => setGameTip(keyHintText(cur));
     clock(30, () => `${hits} hits · best streak ${maxCombo} · ${rt.length ? Math.round(rt.reduce((a, b) => a + b, 0) / rt.length) : 0} ms avg.`);
   };
 
@@ -2488,6 +2529,13 @@
       draw();
     };
     nx();
+    G.hint = () => {
+      hintUsed = true;
+      const revealLen = Math.min(w.length, typed.length + 1);
+      typed = w.slice(0, revealLen);
+      setGameTip(`Hint: starts with "<b>${esc(typed)}</b>" (${w.length} letters)`);
+      draw();
+    };
     clock(45, () => `${n} word${n === 1 ? "" : "s"} unscrambled.`);
   };
 
@@ -2563,6 +2611,7 @@
       gs.score = wpm + (5 - place) * 25;
       end(`You finished ${["1st", "2nd", "3rd", "4th"][place - 1]} at ${wpm} WPM.`);
     };
+    G.hint = () => setGameTip(keyHintText(T[i]));
   };
 
   /* 5. Sudden Death (NEW) */
@@ -2611,7 +2660,7 @@
     };
 
     G.key = (e) => {
-      const c = e.key;
+      const c = e.key.toLowerCase();
       if (c.length !== 1) return;
       if (!active) {
         active = true;
@@ -2635,6 +2684,7 @@
     nextWord();
     fuse = maxFuse;
     render();
+    G.hint = () => setGameTip(keyHintText(w[pos]));
     raf = requestAnimationFrame(loop);
   };
 
@@ -2695,6 +2745,13 @@
     };
 
     next();
+    G.hint = () => {
+      hidden = false;
+      render(false);
+      setGameTip(`Hint: flashing "<b>${esc(w)}</b>" briefly — ${w.length} letters`);
+      clearTimeout(memTimer);
+      memTimer = setTimeout(() => { if (!gs.over) { hidden = true; render(false); } }, 750);
+    };
     G.cleanup = () => clearTimeout(memTimer);
     clock(45, () => {
       clearTimeout(memTimer);
@@ -2786,6 +2843,10 @@
         upd();
       }
     };
+    G.hint = () => {
+      const target = tg || rocks.slice().sort((a, b) => a.x - b.x)[0];
+      setGameTip(target ? `${keyHintText(target.w[target.i])} for "<b>${esc(target.w)}</b>"` : "Wait for incoming asteroids!");
+    };
     raf = requestAnimationFrame(loop);
   };
 
@@ -2859,6 +2920,10 @@
       info.textContent = `Combo: ${combo} · Perfects: ${perfects}`;
     };
 
+    G.hint = () => {
+      const nextNote = notes.slice().sort((a, b) => a.x - b.x)[0];
+      setGameTip(nextNote ? keyHintText(nextNote.ch) : "Watch the right side of the track for incoming key tiles.");
+    };
     raf = requestAnimationFrame(loop);
     clock(30, () => `${perfects} Perfect hits!`);
   };
@@ -2919,6 +2984,7 @@
     };
 
     genQ();
+    G.hint = () => setGameTip(`Hint: answer has <b>${ans.length}</b> characters and starts with "<b>${esc(ans[0])}</b>"`);
     clock(45, () => `${solved} challenge${solved === 1 ? "" : "s"} solved.`);
   };
 
@@ -2972,6 +3038,7 @@
     };
 
     render();
+    G.hint = () => setGameTip(keyHintText(cur[pos]));
     clock(45, () => `${links} chained word${links === 1 ? "" : "s"}.`);
   };
 
@@ -3068,6 +3135,7 @@
     nextWord();
     hud("♥".repeat(lives), "boss Lv.1");
     render();
+    G.hint = () => setGameTip(`${keyHintText(word[pos])} ${isShield ? "to block the boss!" : `for "<b>${esc(word)}</b>"`}`);
     raf = requestAnimationFrame(loop);
   };
 
@@ -3141,6 +3209,10 @@
         upd();
       }
     };
+    G.hint = () => {
+      const target = tg || mobs.slice().sort((a, b) => a.x - b.x)[0];
+      setGameTip(target ? `${keyHintText(target.w[target.i])} for "<b>${esc(target.w)}</b>"` : "Watch all 3 lanes!");
+    };
     raf = requestAnimationFrame(loop);
   };
 
@@ -3205,6 +3277,10 @@
       }
     };
 
+    G.hint = () => {
+      const target = tg || targets.slice().sort((a, b) => a.life - b.life)[0];
+      setGameTip(target ? `${keyHintText(target.w[target.i])} for "<b>${esc(target.w)}</b>"` : "Targets appear across the arena!");
+    };
     raf = requestAnimationFrame(loop);
     clock(35, () => `${hits} bullseyes (${misses} escaped).`);
   };
@@ -3261,6 +3337,10 @@
       hud();
     };
 
+    G.hint = () => {
+      const nxtTile = tiles.slice().sort((a, b) => b.y - a.y)[0];
+      setGameTip(nxtTile ? keyHintText(nxtTile.ch) : `Home-row keys: <b>${esc(keys8.join(" "))}</b>`);
+    };
     raf = requestAnimationFrame(loop);
     clock(35, () => `${hits} notes nailed.`);
   };
@@ -3325,6 +3405,7 @@
       if (won || !ghostEvents) lsSet("hr-duel-ghost", { text: T, events: rec });
       end(won ? `You beat the ghost at ${wpm} WPM!` : `Ghost finished first — you hit ${wpm} WPM.`);
     };
+    G.hint = () => setGameTip(keyHintText(T[i]));
   };
 
   /* 16. Fill-the-Blank */
@@ -3372,6 +3453,10 @@
     };
 
     next();
+    G.hint = () => {
+      const nxt = w.slice(0, Math.min(w.length, typed.length + 1));
+      setGameTip(`Hint: word is <b>${w.length}</b> letters and starts with "<b>${esc(nxt)}</b>"`);
+    };
     clock(45, () => `${solved} word${solved === 1 ? "" : "s"} completed.`);
   };
 
@@ -3422,6 +3507,11 @@
     };
 
     next();
+    G.hint = () => {
+      const target = cur[1];
+      const prefix = target.slice(0, Math.min(target.length, Math.max(2, typed.length + 1)));
+      setGameTip(`Hint: replace "<b>${esc(cur[0])}</b>" with "<b>${esc(prefix)}...</b>"`);
+    };
     clock(45, () => `${fixed} bug${fixed === 1 ? "" : "s"} patched.`);
   };
 
@@ -3486,6 +3576,13 @@
     };
 
     next();
+    G.hint = () => {
+      const prevW = chain[step - 1];
+      const nextW = chain[step];
+      let diffPos = 0;
+      for (let k = 0; k < 4; k++) if (prevW[k] !== nextW[k]) diffPos = k;
+      setGameTip(`Hint: change letter #${diffPos + 1} of "<b>${esc(prevW)}</b>" to "<b>${esc(nextW[diffPos])}</b>"`);
+    };
     clock(60, () => `${solved} ladder${solved === 1 ? "" : "s"} climbed.`);
   };
 
@@ -3537,75 +3634,13 @@
     };
 
     nextCat();
+    G.hint = () => {
+      const avail = cat[1].filter((x) => !used.has(x));
+      if (!avail.length) return setGameTip("All words found! Switching soon.");
+      const pick = avail[0];
+      setGameTip(`Hint: try "<b>${esc(pick.slice(0, 2))}...</b>" (${pick.length} letters)`);
+    };
     clock(45, () => `${wordsOk} category words found.`);
-  };
-
-  /* 20. Tug of War (2-Player Hot-Seat) */
-  GAMES[19].init = () => {
-    const ar = $("#arena");
-    const pool = WORDS.easy.filter((w) => w.length >= 3 && w.length <= 6);
-    let rope = 0; // -100 (P2) .. +100 (P1)
-    let turn = 1, round = 1, tLeft = 8.0, w = "", pos = 0, last = performance.now();
-
-    const nextW = () => {
-      const p = w;
-      do { w = pool[(Math.random() * pool.length) | 0]; } while (w === p);
-      pos = 0;
-    };
-
-    const render = () => {
-      const pct = Math.max(4, Math.min(96, 50 - rope * 0.45));
-      ar.innerHTML = `
-        <div class="tug-bar"><div class="tug-knot" id="tugKnot" style="left:${pct}%"></div></div>
-        <p class="cen tip" id="tugInfo">Player 1 (Left) vs Player 2 (Right) · Round ${round}/4 · P${turn}'s turn (${tLeft.toFixed(1)}s)</p>
-        <div class="big" style="padding-top:1.2rem;font-size:3.2rem"><span style="color:var(--acc)">${esc(w.slice(0, pos))}</span>${esc(w.slice(pos))}</div>`;
-    };
-
-    const loop = (t) => {
-      const dt = Math.min(0.1, (t - last) / 1000);
-      last = t;
-      tLeft -= dt;
-      let switched = false;
-      if (tLeft <= 0) {
-        switched = true;
-        if (turn === 1) { turn = 2; tLeft = 8.0; nextW(); }
-        else if (round < 4) { round++; turn = 1; tLeft = 8.0; nextW(); }
-        else {
-          gs.score = Math.abs(rope) + 50;
-          return end(rope > 0 ? "Player 1 wins the Tug of War!" : rope < 0 ? "Player 2 wins the Tug of War!" : "Dead heat — tie game!");
-        }
-      }
-      hud(`P${turn}`, `${tLeft.toFixed(1)}s · rope ${rope > 0 ? "+" : ""}${rope}`);
-      if (switched) render();
-      else {
-        const info = $("#tugInfo");
-        if (info) info.textContent = `Player 1 (Left) vs Player 2 (Right) · Round ${round}/4 · P${turn}'s turn (${tLeft.toFixed(1)}s)`;
-      }
-      raf = requestAnimationFrame(loop);
-    };
-
-    G.key = (e) => {
-      const c = e.key.toLowerCase();
-      if (c.length !== 1) return;
-      if (c !== w[pos]) { beep(false); return; }
-      beep(true);
-      pos++;
-      if (pos === w.length) {
-        rope += turn === 1 ? 18 : -18;
-        gs.score += w.length * 10;
-        if (Math.abs(rope) >= 100) {
-          gs.score += 100;
-          return end(rope > 0 ? "Player 1 pulled the rope all the way!" : "Player 2 pulled the rope all the way!");
-        }
-        nextW();
-      }
-      render();
-    };
-
-    nextW();
-    hud("P1", "8.0s");
-    render();
-    raf = requestAnimationFrame(loop);
   };
 
   /* ---------- Action Button Bindings ---------- */

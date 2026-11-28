@@ -1489,27 +1489,23 @@ dd { margin: .15rem 0 0; font: 700 1.45rem Georgia, serif; }
   font-weight: 600;
 }
 
-/* Tug of War */
-.tug-bar {
-  position: relative;
-  width: min(32rem, 88%);
-  height: 18px;
-  margin: 1.5rem auto .5rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 28%, var(--line)), var(--line) 50%, color-mix(in srgb, var(--bad) 28%, var(--line)));
+/* Game Hint Bar */
+.game-hint-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin: -.25rem 1.75rem 1rem;
+  padding: .55rem .9rem;
+  border-radius: 12px;
+  background: var(--card-2);
   border: 1px solid var(--line);
 }
-.tug-knot {
-  position: absolute;
-  top: -4px;
-  width: 14px;
-  height: 24px;
-  margin-left: -7px;
-  border-radius: 6px;
-  background: var(--ink);
-  border: 2px solid var(--card);
-  transition: left .15s ease;
-}
+#gTip { margin: 0; font-size: .88rem; color: var(--mute); }
+#gTip b { color: var(--acc); }
+#arena:focus { outline: none; }
+#arena:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 
 /* Stats Trend & Mode Bests */
 .pb-grid {

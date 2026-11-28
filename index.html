@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Row — Offline Typing Studio</title>
-<link rel="stylesheet" href="styles.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="styles.css?v=4">
+<script defer src="app.js?v=4"></script>
 </head>
 <body>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="ambient" aria-hidden="true"></div>
 <div class="app">
+  <input id="mobileInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-hidden="true" tabindex="-1">
   <header class="fade">
     <div class="brand">
       <button class="logo" id="logoBtn" type="button" title="Home Row — Reset test" aria-label="Home Row">H</button>
@@ -115,7 +116,6 @@
       </div>
 
       <div id="win" tabindex="0" role="textbox" aria-label="Typing area. Start typing to begin.">
-        <input id="mobileInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-hidden="true" tabindex="-1">
         <div id="words"></div>
         <div class="pause-ov" id="pauseOv" hidden>
           <div>
@@ -227,11 +227,15 @@
       <div class="st"><b id="gB">0</b><span>your best</span></div>
       <div class="st"><b id="gT" class="g-title">Game</b><span>playing</span></div>
     </div>
-    <div id="arena"></div>
+    <div id="arena" tabindex="0" aria-label="Game arena. Type to play."></div>
+    <div class="game-hint-bar" id="gHintBar">
+      <p id="gTip" class="tip"></p>
+      <button class="ghost sm" id="gHintBtn" type="button" title="Show hint (?)">Hint (?)</button>
+    </div>
     <div class="btns game-foot">
       <button class="go" id="gAgain" type="button">Play again</button>
       <button class="ghost" id="gBack" type="button">All games</button>
-      <span class="tip">Esc leaves the game</span>
+      <span class="tip">Esc leaves · ? shows hint</span>
     </div>
   </section>
 
